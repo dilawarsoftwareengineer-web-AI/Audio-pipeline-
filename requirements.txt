@@ -1,0 +1,9 @@
+faster-whisper
+sounddevice
+numpy
+scipy
+pydub
+audioop-lts
+deep-translator
+colorama
+requests

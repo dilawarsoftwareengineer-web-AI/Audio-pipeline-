@@ -1,0 +1,26 @@
+# Python caches and compiles
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Local audio inputs/outputs
+uploads/
+outputs/
+*.wav
+*.mp3
+
+# External binaries and voice models
+piper/
+piper_voices/
+
+# Node dependencies
+node_modules/
+dist/
+
+# System / IDE / Logs files
+.idea/
+.vscode/
+*.log
+.gemini/
+.agents/

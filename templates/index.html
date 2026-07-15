@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoiceBridge — AI Audio Translation Pipeline</title>
+  <meta name="description" content="Real-time voice translation pipeline powered by Whisper and gTTS. Speak in English, hear in Urdu." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <!-- Animated background orbs -->
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+  <div class="bg-orb orb-3"></div>
+
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <div class="logo-icon">🎙</div>
+        <div>
+          <h1 class="logo-title">VoiceBridge</h1>
+          <p class="logo-sub">AI Audio Translation Pipeline</p>
+        </div>
+      </div>
+      <div class="badge-row">
+        <span class="badge">Whisper ASR</span>
+        <span class="badge">Google Translate</span>
+        <span class="badge">gTTS Urdu</span>
+      </div>
+    </header>
+
+    <!-- Main card -->
+    <main class="main-grid">
+
+      <!-- Left: Recorder -->
+      <section class="card recorder-card">
+        <h2 class="card-title">Record Your Voice</h2>
+        <p class="card-sub">Speak in English — we'll translate it to Urdu and speak it back to you.</p>
+
+        <!-- Waveform visualizer -->
+        <div class="visualizer-wrap" id="visualizer-wrap">
+          <canvas id="visualizer" width="340" height="80"></canvas>
+          <div class="idle-icon" id="idle-icon">🎤</div>
+        </div>
+
+        <!-- Timer -->
+        <div class="timer" id="timer">00:00</div>
+
+        <!-- Record button -->
+        <button class="record-btn" id="record-btn" onclick="toggleRecording()">
+          <span class="record-btn-inner">
+            <span class="rec-dot" id="rec-dot"></span>
+            <span id="btn-label">Start Recording</span>
+          </span>
+        </button>
+
+        <!-- Upload option -->
+        <div class="divider"><span>or</span></div>
+        <label class="upload-btn" for="file-input">
+          📂 Upload a WAV / MP3 file
+          <input type="file" id="file-input" accept="audio/*" onchange="handleFileUpload(event)" hidden />
+        </label>
+      </section>
+
+      <!-- Right: Pipeline Status -->
+      <section class="card status-card">
+        <h2 class="card-title">Pipeline Status</h2>
+
+        <div class="steps" id="steps">
+          <div class="step" id="step-1" data-step="1">
+            <div class="step-icon">📥</div>
+            <div class="step-body">
+              <div class="step-name">Audio Input</div>
+              <div class="step-detail">Waiting for recording...</div>
+            </div>
+            <div class="step-status idle">●</div>
+          </div>
+          <div class="step" id="step-2" data-step="2">
+            <div class="step-icon">🧠</div>
+            <div class="step-body">
+              <div class="step-name">Whisper Transcription</div>
+              <div class="step-detail">Detecting speech and language...</div>
+            </div>
+            <div class="step-status idle">●</div>
+          </div>
+          <div class="step" id="step-3" data-step="3">
+            <div class="step-icon">🌐</div>
+            <div class="step-body">
+              <div class="step-name">Google Translate → Urdu</div>
+              <div class="step-detail">Translating text segments...</div>
+            </div>
+            <div class="step-status idle">●</div>
+          </div>
+          <div class="step" id="step-4" data-step="4">
+            <div class="step-icon">🔊</div>
+            <div class="step-body">
+              <div class="step-name">gTTS Urdu Synthesis</div>
+              <div class="step-detail">Generating Urdu speech...</div>
+            </div>
+            <div class="step-status idle">●</div>
+          </div>
+          <div class="step" id="step-5" data-step="5">
+            <div class="step-icon">🎛</div>
+            <div class="step-body">
+              <div class="step-name">Audio Assembly</div>
+              <div class="step-detail">Reconstructing with pauses...</div>
+            </div>
+            <div class="step-status idle">●</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom: Results -->
+      <section class="card results-card" id="results-card">
+        <h2 class="card-title">Results</h2>
+
+        <div class="results-grid">
+          <div class="result-box">
+            <div class="result-label">📝 English Transcription</div>
+            <div class="result-text" id="transcript-text">Your transcription will appear here...</div>
+          </div>
+          <div class="result-box">
+            <div class="result-label">🇵🇰 Urdu Translation</div>
+            <div class="result-text hindi" id="translation-text">اردو ترجمہ یہاں ظاہر ہوگا...</div>
+          </div>
+        </div>
+
+        <!-- Audio Player -->
+        <div class="audio-section" id="audio-section" style="display:none">
+          <div class="audio-label">🎵 Translated Audio Output</div>
+          <audio id="audio-player" controls class="audio-player"></audio>
+          <a id="download-btn" class="download-btn" download="translated_output.wav">
+            ⬇ Download Audio
+          </a>
+        </div>
+
+        <!-- Error display -->
+        <div class="error-box" id="error-box" style="display:none">
+          <span class="error-icon">⚠️</span>
+          <span id="error-text"></span>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="footer">
+      Built with Faster-Whisper · Google Translate · gTTS · Flask
+    </footer>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
